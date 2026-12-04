@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Activity, AlertTriangle, ArrowDownToLine, BarChart3, CalendarDays, Check, CheckCircle2, ChevronDown, CircleDot, ClipboardList, FileText, Filter, Layers3, MapPin, Network, Plus, RadioTower, Search, Send, ShieldCheck, Users, X } from "lucide-react";
 import { Asset, initialAssets, nokiaTeams, huaweiTeams, provinces, Status, Project } from "./data";
 import "./styles.css";
@@ -22,6 +23,7 @@ export default function App() {
   const [query,setQuery] = useState("");
   const [filterProject,setFilterProject] = useState<"All"|"Huawei"|"Nokia">("All");
   const [assetId,setAssetId] = useState("");
+  const [formProject,setFormProject] = useState<Project>("Huawei");
   const [status,setStatus] = useState<Status>("WIP");
   const [progress,setProgress] = useState("50");
   const [team,setTeam] = useState("");
@@ -47,7 +49,7 @@ export default function App() {
   const reportLogs = logs.filter(l=>l.week===monday(week)&&(project==="All"||l.project===project));
   const byProvince = useMemo(()=>provinces.map(p=>({province:p,items:visibleAssets.filter(a=>a.province.split(" / ").includes(p)||a.province===p)})).filter(x=>x.items.length),[visibleAssets]);
 
-  const openUpdate = (id: string) => { const a=assets.find(x=>x.id===id); if(!a)return; setAssetId(id); setStatus(a.status); setProgress(String(a.progress)); setTeam(a.team); setCoordinator(a.project==="Huawei"?"Samuel Songolo":"Jason"); setPage("Update"); };
+  const openUpdate = (id: string) => { const a=assets.find(x=>x.id===id); if(!a)return; setAssetId(id); setFormProject(a.project); setStatus(a.status); setProgress(String(a.progress)); setTeam(a.team); setCoordinator(a.project==="Huawei"?"Samuel Songolo":"Jason"); setPage("Update"); };
   const saveUpdate = () => {
     if(!selected){setNotice("Select a site or link first.");return;}
     const value=Math.max(0,Math.min(100,Number(progress)||0));
@@ -96,9 +98,9 @@ export default function App() {
         <section className="panel quick-panel"><div><h3>Ready to submit this week's progress?</h3><p>Choose a registered site or link, update its status, and record any challenges.</p></div><button className="primary-btn" onClick={()=>setPage("Update")}><Plus size={17}/> Add weekly update</button></section>
       </div>}
       {(page==="Update"||page==="Weekly Update")&&<div className="page-content form-layout"><section className="panel form-panel"><div className="panel-heading"><div><h3>Record site / link progress</h3><p>One update per registered asset. Latest saved status appears in the dashboard.</p></div><span className="step-tag">01 / UPDATE</span></div>
-        <div className="form-grid"><Field label="Project"><select value={selected?.project||"Huawei"} onChange={e=>{setAssetId("");setTeam("");setCoordinator(e.target.value==="Huawei"?"Samuel Songolo":"Jason");}}><option>Huawei</option><option>Nokia</option></select></Field>
+        <div className="form-grid"><Field label="Project"><select value={formProject} onChange={e=>{const p=e.target.value as Project;setFormProject(p);setAssetId("");setTeam(p==="Nokia"?nokiaTeams[0]:huaweiTeams[0]);setCoordinator(p==="Huawei"?"Samuel Songolo":"Jason");}}><option>Huawei</option><option>Nokia</option></select></Field>
         <Field label="Coordinator"><select value={coordinator} onChange={e=>setCoordinator(e.target.value)}><option>Samuel Songolo</option><option>Jason</option></select></Field>
-        <Field label="Search & select site / link" wide><select value={assetId} onChange={e=>{setAssetId(e.target.value);const a=assets.find(x=>x.id===e.target.value);if(a){setTeam(a.team);setCoordinator(a.project==="Huawei"?"Samuel Songolo":"Jason");setProgress(String(a.progress));setStatus(a.status);}}}><option value="">Choose from imported register…</option>{assets.filter(a=>a.project===(selected?.project||"Huawei")).map(a=><option key={a.id} value={a.id}>{a.id} · {a.name}</option>)}</select></Field>
+        <Field label="Search & select site / link" wide><select value={assetId} onChange={e=>{setAssetId(e.target.value);const a=assets.find(x=>x.id===e.target.value);if(a){setFormProject(a.project);setTeam(a.team);setCoordinator(a.project==="Huawei"?"Samuel Songolo":"Jason");setProgress(String(a.progress));setStatus(a.status);}}}><option value="">Choose from imported register…</option>{assets.filter(a=>a.project===formProject).map(a=><option key={a.id} value={a.id}>{a.id} · {a.name}</option>)}</select></Field>
         <Field label="Province / region"><input readOnly value={selected?.province||"Auto-filled from selected asset"}/></Field>
         <Field label="District / location"><input readOnly value={selected?.location||"Auto-filled from selected asset"}/></Field>
         <Field label="Assigned team"><select value={team} onChange={e=>setTeam(e.target.value)}>{(selected?.project==="Nokia"?nokiaTeams:huaweiTeams).map(t=><option key={t}>{t}</option>)}</select></Field>
@@ -122,7 +124,7 @@ export default function App() {
   </div>;
 }
 
-function Stat({label,value,note,icon,tone=""}:{label:string;value:number;note:string;icon:React.ReactNode;tone?:string}){return <div className="stat-card"><div className={"stat-icon "+tone}>{icon}</div><div className="stat-label">{label}</div><strong>{value}</strong><span>{note}</span></div>}
-function Field({label,children,wide=false}:{label:string;children:React.ReactNode;wide?:boolean}){return <label className={"field "+(wide?"wide":"")}><span>{label}</span>{children}</label>}
+function Stat({label,value,note,icon,tone=""}:{label:string;value:number;note:string;icon:ReactNode;tone?:string}){return <div className="stat-card"><div className={"stat-icon "+tone}>{icon}</div><div className="stat-label">{label}</div><strong>{value}</strong><span>{note}</span></div>}
+function Field({label,children,wide=false}:{label:string;children:ReactNode;wide?:boolean}){return <label className={"field "+(wide?"wide":"")}><span>{label}</span>{children}</label>}
 function StatusPill({status}:{status:Status}){const cls=status==="Completed"?"complete":status==="WIP"?"wip":status==="On Hold"?"hold":"not-started";return <span className={"status-pill "+cls}>{status}</span>}
 function ReportMetric({label,value}:{label:string;value:number}){return <div><span>{label}</span><b>{value}</b></div>}
