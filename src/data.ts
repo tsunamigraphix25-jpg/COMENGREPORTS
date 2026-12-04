@@ -28,9 +28,9 @@ const nokiaRows: [string,string,string,string,string,string][] = [
 ["ZM0435","Zambeef Chisamba","Central","Chibombo","Alvin","Survey"]
 ];
 const huaweiRows: [string,string,string,string,string,string,string,number][] = [
-["T0019-T0527","T0019_NDESA_RELOC_T0527_Protea Chisamba Hotel_15G_56M","Central","Kabwe - Chisamba","T0019_NDESA_RELOC","T0527_Protea Chisamba Hotel","Alvin Team",12.5],
-["T0030-T0090","T0030_CHISAMBA_T0090_CHIPEMBI_2","Central","Chibombo","T0030_CHISAMBA","T0090_CHIPEMBI","Philip Team",0],
-["T0234-T0023","T0234_Christian_Voice_T0023_SHORTHORN_1","Lusaka","Kafue, Lusaka","T0234_Christian_Voice","T0023_SHORTHORN","Sitali Team",0],
+["T0019-T0527","T0019_NDESA_RELOC_T0527_Protea Chisamba Hotel_15G_56M","Central","Kabwe - Chisamba","T0019_NDESA_RELOC","T0527_Protea Chisamba Hotel","TEAM ALVIN SITW",12.5],
+["T0030-T0090","T0030_CHISAMBA_T0090_CHIPEMBI_2","Central","Chibombo","T0030_CHISAMBA","T0090_CHIPEMBI","TEAM PHILIP SITE",0],
+["T0234-T0023","T0234_Christian_Voice_T0023_SHORTHORN_1","Lusaka","Kafue, Lusaka","T0234_Christian_Voice","T0023_SHORTHORN","TEAM SITALI",0],
 ["T0315-T0010","T0315_NEGANEGA_T0010_KAFUE_1","Southern","Mazabuka, Kafue","T0315_NEGANEGA","T0010_KAFUE","Unassigned",0],
 ["T0322-T0081","T0322_STATE LODGE POLICE_T0081_YATSANI_1","Lusaka","Lusaka","T0322_STATE LODGE POLICE","T0081_YATSANI","Unassigned",12.5],
 ["T0480-T0019","T0480W_SC_CHISAMBA PROTEA_T0019_NDESA_RELOC","Central","Chibombo, Kabwe","T0480W_SC_CHISAMBA PROTEA","T0019_NDESA_RELOC","Unassigned",0],
@@ -57,5 +57,5 @@ export const initialAssets: Asset[] = [
   }))
 ];
 export const nokiaTeams = ["Alvin Nokia Team","Efford Nokia Team","Innocent Nokia Team","Hans Nokia Team"];
-export const huaweiTeams = ["Alvin Team","Philip Team","Sitali Team","Unassigned"];
+export const huaweiTeams = ["TEAM ALVIN SITW","TEAM PHILIP SITE","TEAM SITALI","Unassigned"];
 export const provinces = ["Central","Copperbelt","Eastern","Luapula","Lusaka","Muchinga","Northern","North-Western","Southern","Western"];
