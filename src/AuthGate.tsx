@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
 import type { Session } from "@supabase/supabase-js";
 import App from "./App";
 import { supabase, supabaseConfigured } from "./supabase";
@@ -99,7 +99,7 @@ export default function AuthGate() {
   return <><div style={accountBar}><span>{profile.full_name} · {profile.project} coordinator</span><button onClick={signOut} style={signOutButton}>Sign out</button></div><App /></>;
 }
 
-const screen: React.CSSProperties = { minHeight:"100vh",display:"grid",placeItems:"center",background:"#0b1411",padding:24,color:"#eef5ef",fontFamily:"Inter,Arial,sans-serif" };
+const screen: CSSProperties = { minHeight:"100vh",display:"grid",placeItems:"center",background:"#0b1411",padding:24,color:"#eef5ef",fontFamily:"Inter,Arial,sans-serif" };
 const panel: React.CSSProperties = { width:"min(100%,420px)",background:"#14221c",border:"1px solid #2b4035",borderRadius:18,padding:32,boxShadow:"0 24px 80px #0006" };
 const field: React.CSSProperties = { display:"grid",gap:8,marginBottom:18,color:"#d7e2db",fontSize:13,fontWeight:600 };
 const control: React.CSSProperties = { width:"100%",boxSizing:"border-box",padding:"13px 14px",borderRadius:9,border:"1px solid #40584a",background:"#0d1913",color:"#fff",fontSize:15,outline:"none" };
