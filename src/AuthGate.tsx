@@ -3,7 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import App from "./App";
 import { supabase, supabaseConfigured } from "./supabase";
 
-type Profile = {
+export type Profile = {
   id: string;
   full_name: string;
   project: "Huawei" | "Nokia";
@@ -96,7 +96,7 @@ export default function AuthGate() {
   }
   if (!profile) return <div style={screen}><div style={panel}><h2>Coordinator profile unavailable</h2><p>{error || "Your account is authenticated, but no matching public.profiles record was found."}</p><button style={submit} onClick={signOut}>Sign out</button></div></div>;
 
-  return <><div style={accountBar}><span>{profile.full_name} · {profile.project} coordinator</span><button onClick={signOut} style={signOutButton}>Sign out</button></div><App /></>;
+  return <><div style={accountBar}><span>{profile.full_name} · {profile.project} coordinator</span><button onClick={signOut} style={signOutButton}>Sign out</button></div><App profile={profile} /></>;
 }
 
 const screen: CSSProperties = { minHeight:"100vh",display:"grid",placeItems:"center",background:"#0b1411",padding:24,color:"#eef5ef",fontFamily:"Inter,Arial,sans-serif" };
