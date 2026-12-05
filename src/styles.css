@@ -4,3 +4,84 @@
 @media(max-width:1100px){.stat-grid{grid-template-columns:repeat(3,1fr)}.content-grid{grid-template-columns:1fr}.form-layout{grid-template-columns:1fr}.side-note{position:static}.sidebar{width:215px}.main{margin-left:215px}.topbar{padding:0 23px}.page-content{padding:23px}}
 @media(max-width:700px){.sidebar{position:static;width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 12px}.workspace-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;overflow:auto}.nav-item{flex-shrink:0;height:37px;padding:0 9px;font-size:10px}.nav-item svg{width:15px}.main{margin:0}.topbar{height:auto;min-height:75px;padding:14px 16px;gap:10px}.topbar h1{font-size:17px}.top-actions{gap:6px}.week-picker{width:39px;overflow:hidden;padding:0 10px}.week-picker input{width:90px}.top-actions .primary-btn{font-size:0;padding:0 10px}.top-actions .primary-btn svg{width:17px}.page-content{padding:17px 13px 28px}.welcome-row{align-items:flex-start;gap:12px;flex-direction:column}.welcome-row h2{font-size:19px}.stat-grid{grid-template-columns:repeat(2,1fr);gap:8px}.stat-card{min-height:118px;padding:12px}.stat-card strong{font-size:24px}.content-grid{gap:0}.panel{padding:14px}.quick-panel{align-items:flex-start;gap:12px;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.form-panel{padding:15px}.register-toolbar{flex-wrap:wrap}.search-box{flex-basis:100%}.report-document{padding:23px 16px}.report-date{display:none!important}.report-summary{grid-template-columns:repeat(2,1fr)}.report-summary>div:nth-child(2){border-right:0}.report-signoff{gap:15px}.report-document>h1{font-size:22px}.report-actions{align-items:flex-start;gap:10px;flex-direction:column}.app-footer{padding:15px}.notice{margin:10px 13px 0}.mini-stats{gap:9px;flex-wrap:wrap}}
 @media print{@page{size:A4;margin:12mm}body{background:#fff!important;color:#111!important}.sidebar,.topbar,.app-footer,.no-print,.notice{display:none!important}.main{margin:0!important}.page-content{padding:0!important;max-width:none!important}.report-page{padding:0!important}.report-document{box-shadow:none;border-radius:0;padding:0;min-height:0}.report-table th{background:#edf2ed!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.report-summary{print-color-adjust:exact;-webkit-print-color-adjust:exact}.report-document h3{break-after:avoid}.report-table tr{break-inside:avoid}}
+
+
+/* Readability and contrast improvements */
+:root{
+  font-size:14px;
+  color:#f1f6f2;
+  --muted:#b0beb4;
+  --line:#3a4b40;
+}
+body{font-size:14px;color:#f1f6f2}
+.eyebrow,.workspace-label{color:#aab9ae;font-size:10px}
+.brand span,.report-brand span{font-size:9px;color:#aab9ae}
+.nav-item{font-size:13px;color:#c1cdc4}
+.nav-item:hover,.nav-item.active{color:#f4faf5}
+.secure{font-size:12px}
+.secure small{color:#b0beb4}
+.user-chip b{font-size:12px}
+.user-chip span{font-size:11px;color:#b0beb4}
+.topbar h1{font-size:23px}
+.week-picker input{font-size:12px}
+.primary-btn,.secondary-btn{font-size:12px}
+.welcome-row h2{font-size:24px}
+.welcome-row p,.panel-heading p,.quick-panel p,.report-actions p{font-size:12px;color:#b0beb4}
+.project-switch button{font-size:12px}
+.stat-card{padding:17px}
+.stat-label{font-size:10px;color:#b6c4ba}
+.stat-card strong{font-size:30px}
+.stat-card>span{font-size:11px;color:#b0beb4}
+.panel-heading h3,.quick-panel h3{font-size:16px}
+.live-dot{font-size:10px}
+.project-line-title b{font-size:13px}
+.project-line-title small{font-size:11px;color:#b0beb4}
+.project-line-title strong{font-size:15px}
+.mini-stats{font-size:11px;color:#b0beb4}
+.panel-footer{font-size:12px;color:#b7c4bb}
+.province-chips span{font-size:11px;color:#d0dbd2}
+.text-btn{font-size:12px}
+.empty-state{color:#b0beb4}
+.empty-state b{font-size:13px;color:#f0f6f1}
+.empty-state span{font-size:12px}
+.activity-row b{font-size:12px;color:#edf4ee}
+.activity-row span{font-size:11px;color:#b0beb4}
+.status-pill{font-size:10px}
+.notice{font-size:13px}
+.step-tag{font-size:10px}
+.field>span{font-size:12px;color:#d1ddd4}
+.field input,.field select,.field textarea{font-size:13px;padding:11px 12px}
+.field input[readonly]{color:#c0cdc3}
+.progress-input span{font-size:12px}
+.subheading h4{font-size:14px}
+.subheading p{font-size:12px;color:#b0beb4}
+.optional{font-size:10px}
+.side-note h3{font-size:15px}
+.side-note p,.side-note li{font-size:12px;color:#bdc9c0}
+.note-warning{font-size:11px}
+.search-box input{font-size:13px}
+.filter-select select{font-size:12px}
+.result-count{font-size:11px;color:#b0beb4}
+th{font-size:10px;color:#b5c3b9}
+td{font-size:11px;color:#d4ded6}
+td b{font-size:12px;color:#f0f6f1}
+td small{font-size:10px;color:#b0beb4}
+.project-label{font-size:11px}
+.table-progress>span{font-size:11px}
+.small-action{font-size:11px}
+.challenge-meta b{font-size:12px}
+.challenge-meta span{font-size:11px;color:#b0beb4}
+.challenge-body p{font-size:12px;color:#d3ddd5}
+.challenge-body small{font-size:11px;color:#b0beb4}
+.app-footer{font-size:10px;color:#9aa99e}
+.report-actions h2{font-size:19px}
+@media(max-width:700px){
+  .nav-item{font-size:11px}
+  .topbar h1{font-size:19px}
+  .welcome-row h2{font-size:21px}
+  .stat-card strong{font-size:27px}
+  .field input,.field select,.field textarea{font-size:16px}
+  .search-box input{font-size:16px}
+  td{font-size:12px}
+  td b{font-size:13px}
+}
