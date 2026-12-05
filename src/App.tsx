@@ -16,6 +16,7 @@ const count = (assets: Asset[], status: Status) => assets.filter(a=>a.status===s
 
 export default function App({ profile }: { profile: Profile }) {
   const [assets,setAssets] = useState<Asset[]>([]);
+  const [registeredAssets,setRegisteredAssets] = useState<Asset[]>([]);
   const [logs,setLogs] = useState<Log[]>([]);
   const [challenges,setChallenges] = useState<Challenge[]>([]);
   const [loadingData,setLoadingData] = useState(true);
@@ -67,14 +68,14 @@ export default function App({ profile }: { profile: Profile }) {
     });
     const latestByAsset = new Map<string, Log>();
     for (const item of mappedLogs) latestByAsset.set(item.assetId, item);
-    const mappedAssets: Asset[] = assetRows.map((a: any) => {
+    const baseAssets: Asset[] = assetRows.map((a: any) => ({
+      id: a.id, project: a.project, name: a.name, province: a.province || "",
+      location: a.location || "", status: statusFor(a.status),
+      progress: Number(a.progress), team: a.team || "", detail: a.detail || ""
+    }));
+    const mappedAssets: Asset[] = baseAssets.map((a) => {
       const latest = latestByAsset.get(a.id);
-      return {
-        id: a.id, project: a.project, name: a.name, province: a.province || "",
-        location: a.location || "", status: latest?.status || statusFor(a.status),
-        progress: latest?.progress ?? Number(a.progress), team: latest?.team || a.team || "",
-        detail: a.detail || ""
-      };
+      return latest ? { ...a, status: latest.status, progress: latest.progress, team: latest.team } : a;
     });
     const mappedChallenges: Challenge[] = (challengeResult.data || []).map((c: any) => {
       const a: any = c.asset_id ? assetMap.get(c.asset_id) : null;
@@ -85,6 +86,7 @@ export default function App({ profile }: { profile: Profile }) {
         raisedBy: profileNames.get(c.raised_by) || "Coordinator", week: c.reporting_week
       };
     });
+    setRegisteredAssets(baseAssets);
     setAssets(mappedAssets);
     setLogs(mappedLogs);
     setChallenges(mappedChallenges);
@@ -99,11 +101,11 @@ export default function App({ profile }: { profile: Profile }) {
   const selected = assets.find(a=>a.id===assetId);
   const reportChallenges = challenges.filter(c=>c.week===monday(week)&&(project==="All"||c.project===project));
   const reportLogs = logs.filter(l=>l.week===monday(week)&&(project==="All"||l.project===project));
-  const reportAssets = useMemo(()=>assets.map(seed=>{
+  const reportAssets = useMemo(()=>registeredAssets.map(seed=>{
     const history=logs.filter(l=>l.assetId===seed.id&&l.week<=monday(week)).sort((a,b)=>a.week.localeCompare(b.week)||a.updatedAt.localeCompare(b.updatedAt));
     const latest=history[history.length-1];
     return latest?{...seed,status:latest.status,progress:latest.progress,team:latest.team}:seed;
-  }),[assets,logs,week]);
+  }),[registeredAssets,logs,week]);
   const reportVisibleAssets = reportAssets.filter(a=>project==="All"||a.project===project);
   const reportStats = {total:reportVisibleAssets.length,done:count(reportVisibleAssets,"Completed"),wip:count(reportVisibleAssets,"WIP"),hold:count(reportVisibleAssets,"On Hold"),remaining:reportVisibleAssets.filter(a=>a.status!=="Completed").length};
   const reportByProvince = provinces.map(p=>({province:p,items:reportVisibleAssets.filter(a=>a.province.split(" / ").includes(p)||a.province===p)})).filter(x=>x.items.length);
